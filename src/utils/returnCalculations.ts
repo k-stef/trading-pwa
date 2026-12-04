@@ -4,7 +4,7 @@
  * Pure calculation for the Return Calculator tool.
  */
 
-import { applyTax } from './riskCalculations';
+import { applyTax } from './tax';
 
 export interface ReturnResult {
   euroBeforeTaxes: number;

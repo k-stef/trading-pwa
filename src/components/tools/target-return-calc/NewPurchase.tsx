@@ -2,6 +2,7 @@ import React, {useState, useRef} from 'react';
 
 const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
 import {Box, Grid, Slider, TextField, Typography} from '@mui/material';
+import {BACKGROUND_COLOR, TRANSACTION_FEE} from '../../../constants';
 
 interface NewPurchaseProps {
     newShares: number;
@@ -24,7 +25,7 @@ export const NewPurchase: React.FC<NewPurchaseProps> = ({
         setLocalShares(newShares);
     }, [newShares]);
 
-    const totalCost = newShares * Number.parseFloat(newPrice || '0') + 1;
+    const totalCost = newShares * Number.parseFloat(newPrice || '0') + TRANSACTION_FEE;
 
     return (
         <Grid container spacing={2} direction="column">
@@ -75,7 +76,7 @@ export const NewPurchase: React.FC<NewPurchaseProps> = ({
                         htmlInput: {min: "0", step: "0.01"},
                         inputLabel: {
                             shrink: priceFocused || !!newPrice,
-                            sx: {backgroundColor: '#181818', paddingX: '4px', marginX: '-4px'}
+                            sx: {backgroundColor: BACKGROUND_COLOR, paddingX: '4px', marginX: '-4px'}
                         }
                     }}
                     fullWidth
@@ -83,7 +84,7 @@ export const NewPurchase: React.FC<NewPurchaseProps> = ({
             </Grid>
             <Grid>
                 <Typography variant="body2" color="text.secondary">
-                    Total Cost: {totalCost.toFixed(2)} € (incl. 1€ transaction fee)
+                    Total Cost: {totalCost.toFixed(2)} € (incl. {TRANSACTION_FEE}€ transaction fee)
                 </Typography>
             </Grid>
         </Grid>

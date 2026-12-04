@@ -1,6 +1,7 @@
 import React from 'react';
 import {Divider, Grid, Paper, Typography} from '@mui/material';
 import {formatCurrency, formatQuantity} from '../../../utils/formatters';
+import {applyTax} from '../../../utils/tax';
 
 interface PositionSizeDisplayProps {
     quantity: number;
@@ -118,7 +119,7 @@ export const PositionSizeDisplay: React.FC<PositionSizeDisplayProps> = ({
                     <Grid>
                         <Grid container spacing={2}>
                             <Grid>
-                                <Typography variant="body1" style={{width: "50px"}}>{(rewardAmount * 0.75).toFixed(2)} €</Typography>
+                                <Typography variant="body1" style={{width: "50px"}}>{applyTax(rewardAmount).toFixed(2)} €</Typography>
                             </Grid>
                             <Grid>
                                 <Typography variant="body1">{rewardRatioAfterTaxes} %</Typography>

@@ -2,6 +2,7 @@ import React, {useState, useRef} from 'react';
 
 const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
 import {Box, Grid, Slider, TextField, Typography} from '@mui/material';
+import {BACKGROUND_COLOR} from '../../../constants';
 
 interface CurrentPositionProps {
     currentShares: string;
@@ -73,7 +74,7 @@ export const CurrentPosition: React.FC<CurrentPositionProps> = ({
                         htmlInput: {min: "0", step: "0.01"},
                         inputLabel: {
                             shrink: buyinFocused || !!currentBuyin,
-                            sx: {backgroundColor: '#181818', paddingX: '4px', marginX: '-4px'}
+                            sx: {backgroundColor: BACKGROUND_COLOR, paddingX: '4px', marginX: '-4px'}
                         }
                     }}
                     fullWidth

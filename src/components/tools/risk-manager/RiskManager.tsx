@@ -6,13 +6,13 @@ import {PositionSizeDisplay} from './PositionSizeDisplay';
 import {RiskWarning} from './RiskWarning';
 import {RatioOutput} from './RatioOutput';
 import {
-    applyTax,
     calculateRatioPercent,
     calculateRisk,
     calculateRiskRewardRatio,
     calculateTradeReward,
     calculateTradeRisk,
 } from '../../../utils/riskCalculations';
+import {applyTax} from '../../../utils/tax';
 import {validateRiskManagerInputs} from '../../../utils/riskValidation';
 import type {RiskCalculationResult} from '../../../types/riskManager';
 

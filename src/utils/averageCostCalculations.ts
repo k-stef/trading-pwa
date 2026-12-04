@@ -4,7 +4,7 @@
  * Pure calculation for the Average Cost Calculator tool.
  */
 
-import { RISK_CONFIG } from './riskCalculations';
+import { TRANSACTION_FEE } from '../constants';
 
 export interface AverageCostResult {
   newAvgBuyin: number;
@@ -30,7 +30,7 @@ export function calculateAverageCost(
   }
 
   const oldTotalValue = currentShares * currentBuyin;
-  const newPurchaseCost = newShares * newPrice + RISK_CONFIG.transactionFee;
+  const newPurchaseCost = newShares * newPrice + TRANSACTION_FEE;
   const totalInvested = oldTotalValue + newPurchaseCost;
   const totalShares = currentShares + newShares;
 

@@ -8,7 +8,7 @@ Calculates how many shares can be bought for a given risk. Formulas and terms: `
 - `AccountSettings.tsx` - two sliders (account size, risk %)
 - `RatioInput.tsx` - entry, stop-loss, take-profit; also exports `PriceInput`
 - `PositionSizeDisplay.tsx` - main result (quantity, value, risk, reward, RRR)
-- `RiskWarning.tsx` - warning from risk >= 0.5 %
+- `RiskWarning.tsx` - warning when risk is above 0.5 % (`isHighRisk`, exactly 0.5 % is still fine)
 - `RatioOutput.tsx` - fallback view, its error case practically never occurs
 - `RiskRewardOutput.tsx` - unused, duplicates parts of `PositionSizeDisplay`
 
@@ -22,5 +22,4 @@ Calculates how many shares can be bought for a given risk. Formulas and terms: `
 
 - All formulas live in `src/utils/riskCalculations.ts` and are tested. `RiskManager.tsx` only parses the strings and guards against NaN (`calculateTradeMetrics`).
 - `useEffect` + `setState` for the result causes an extra render.
-- `RISK_CONFIG.riskWarningThreshold` and `RECOMMENDED_RISK_LIMIT` in `RiskWarning.tsx` are the same threshold, defined twice.
 - `AccountSettings`: the risk label is based on the passed prop, not on the local slider value.

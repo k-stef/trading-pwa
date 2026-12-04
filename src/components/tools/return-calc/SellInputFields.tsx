@@ -1,6 +1,7 @@
 import React from "react";
 import {Grid, IconButton, InputAdornment, TextField} from "@mui/material";
 import ClearIcon from '@mui/icons-material/Clear';
+import {BACKGROUND_COLOR} from '../../../constants';
 
 type SellInputFieldsProps = {
     sell: string;
@@ -37,7 +38,7 @@ export const SellInputFields: React.FC<SellInputFieldsProps> =
                             inputLabel: {
                                 shrink: isSellFocused || !!sell,
                                 sx: {
-                                    backgroundColor: '#181818',
+                                    backgroundColor: BACKGROUND_COLOR,
                                     paddingX: '4px',
                                     marginX: '-4px'
                                 }
@@ -80,7 +81,7 @@ export const SellInputFields: React.FC<SellInputFieldsProps> =
                             inputLabel: {
                                 shrink: isSellQtyFocused || !!sellQty,
                                 sx: {
-                                    backgroundColor: '#181818',
+                                    backgroundColor: BACKGROUND_COLOR,
                                     paddingX: '4px',
                                     marginX: '-4px'
                                 }

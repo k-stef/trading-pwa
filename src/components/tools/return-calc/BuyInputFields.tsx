@@ -1,6 +1,7 @@
 import {Grid, IconButton, InputAdornment, TextField} from "@mui/material";
 import React from "react";
 import ClearIcon from '@mui/icons-material/Clear';
+import {BACKGROUND_COLOR} from '../../../constants';
 
 type BuyInputFieldsProps = {
     buy: string;
@@ -37,7 +38,7 @@ export const BuyInputFields: React.FC<BuyInputFieldsProps> =
                             inputLabel: {
                                 shrink: isBuyFocused || !!buy,
                                 sx: {
-                                    backgroundColor: '#181818',
+                                    backgroundColor: BACKGROUND_COLOR,
                                     paddingX: '4px',
                                     marginX: '-4px'
                                 }
@@ -80,7 +81,7 @@ export const BuyInputFields: React.FC<BuyInputFieldsProps> =
                             inputLabel: {
                                 shrink: isBuyQtyFocused || !!buyQty,
                                 sx: {
-                                    backgroundColor: '#181818',
+                                    backgroundColor: BACKGROUND_COLOR,
                                     paddingX: '4px',
                                     marginX: '-4px'
                                 }

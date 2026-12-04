@@ -13,11 +13,11 @@ New average buy-in after a follow-up purchase. Terms: `GLOSSARY.md` (Average Cos
 
 ## Behavior
 
-- Formula: `(currentShares*currentBuyin + newShares*newPrice + 1) / (currentShares + newShares)`. The `+ 1` is the fee (1 EUR), hard-coded.
+- Formula: `(currentShares*currentBuyin + newShares*newPrice + fee) / (currentShares + newShares)` with `fee = TRANSACTION_FEE` (1 EUR).
 - The result only appears once buy-in and price are filled in.
 
 ## Pitfalls
 
-- The fee is `RISK_CONFIG.transactionFee` in the calculation, but `NewPurchase` and `AverageCostDisplay` still show a hard-coded `+ 1` (ticket #4).
+- The fee comes from `TRANSACTION_FEE` in `src/constants.ts` in the calculation and in the displays (`NewPurchase`, `AverageCostDisplay`). The formula exists twice (display recomputes the new investment); keep them in sync.
 - `CurrentPosition` starts its slider at a fixed 10, regardless of props.
 - `currentShares` is a string, `newShares` is a number.

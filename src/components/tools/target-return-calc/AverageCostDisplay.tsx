@@ -1,6 +1,7 @@
 import React from 'react';
 import {Divider, Grid, Paper, Typography} from '@mui/material';
 import {formatCurrency, formatQuantity} from '../../../utils/formatters';
+import {TRANSACTION_FEE} from '../../../constants';
 
 interface AverageCostDisplayProps {
     currentShares: number;
@@ -70,7 +71,7 @@ export const AverageCostDisplay: React.FC<AverageCostDisplayProps> = ({
                         New Investment
                     </Typography>
                     <Typography variant="h6" color="text.primary">
-                        {formatCurrency((newShares * newPrice) + 1)}
+                        {formatCurrency((newShares * newPrice) + TRANSACTION_FEE)}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
                         Total invested: {formatCurrency(totalInvested)}

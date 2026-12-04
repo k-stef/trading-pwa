@@ -1,4 +1,5 @@
 import {createTheme} from "@mui/material/styles";
+import {BACKGROUND_COLOR} from './constants';
 
 const theme = createTheme({
     palette: {
@@ -50,8 +51,8 @@ const theme = createTheme({
             A700: "#616161",
         },
         background: {
-            default: "#181818",
-            paper: "#181818",
+            default: BACKGROUND_COLOR,
+            paper: BACKGROUND_COLOR,
         },
         text: {
             primary: "#ffffff",

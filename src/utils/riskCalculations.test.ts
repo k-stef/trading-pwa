@@ -10,7 +10,6 @@ import {
   calculateTotalFees,
   calculateTradeReward,
   calculateTradeRisk,
-  applyTax,
   isHighRisk,
 } from './riskCalculations';
 
@@ -49,12 +48,6 @@ describe('calculateRatioPercent', () => {
 
   it('is 0 when the position size is 0', () => {
     expect(calculateRatioPercent(22, 0)).toBe(0);
-  });
-});
-
-describe('applyTax', () => {
-  it('keeps 75 percent (25 percent tax)', () => {
-    expect(applyTax(8)).toBe(6);
   });
 });
 
@@ -112,12 +105,13 @@ describe('calculatePositionSize', () => {
 });
 
 describe('isHighRisk', () => {
-  it('is false below the warning threshold', () => {
+  it('is false below and exactly at the warning threshold', () => {
     expect(isHighRisk(0.49)).toBe(false);
+    expect(isHighRisk(RISK_CONFIG.riskWarningThreshold)).toBe(false);
   });
 
-  it('is true at and above the warning threshold', () => {
-    expect(isHighRisk(RISK_CONFIG.riskWarningThreshold)).toBe(true);
+  it('is true above the warning threshold', () => {
+    expect(isHighRisk(0.51)).toBe(true);
     expect(isHighRisk(3)).toBe(true);
   });
 });

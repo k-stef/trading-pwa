@@ -2,6 +2,7 @@ import React from 'react';
 import TextField from '@mui/material/TextField';
 import {Grid, IconButton, InputAdornment} from "@mui/material";
 import ClearIcon from '@mui/icons-material/Clear';
+import {BACKGROUND_COLOR} from '../../../constants';
 
 
 interface RRRPriceInputProps {
@@ -98,7 +99,7 @@ export const PriceInput: React.FC<PriceInputProps> = ({label, value, onChange, o
                 inputLabel: {
                     shrink: isFocused || !!value,
                     sx: {
-                        backgroundColor: '#181818',
+                        backgroundColor: BACKGROUND_COLOR,
                         paddingX: '4px',
                         marginX: '-4px'
                     }

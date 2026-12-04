@@ -19,8 +19,8 @@ The "German term" column is only a lookup aid for the domain language. The "Note
 |---|---|---|---|
 | Buy price / Sell price | Kaufkurs / Verkaufskurs | Price per share | State: `buy`, `sell` |
 | Quantity | Stueckzahl | Number of shares | `buyQty`, `sellQty`, `shares` |
-| Fee | Gebuehr, Orderkosten | Flat fee per transaction, 1 EUR per order | Selectable in Return Calc (0, 1, 2 EUR), fixed elsewhere |
-| Tax | Abgeltungsteuer | 25 % on profit, factor `0.75` after taxes | Literal `0.75` in 4+ places, `RISK_CONFIG.taxRate` unused |
+| Fee | Gebuehr, Orderkosten | Flat fee per transaction, 1 EUR per order (`TRANSACTION_FEE`) | Selectable in Return Calc (0, 1, 2 EUR), fixed elsewhere |
+| Tax | Abgeltungsteuer | 25 % on profit (`TAX_RATE`), factor `0.75` after taxes via `applyTax` | Also applied to losses, see `TODO.md` #12 |
 | Return | Rendite, Gewinn | Sell proceeds minus buy cost minus fees | before and after taxes |
 
 ## Return Calculator (`return-calc/`)
@@ -46,7 +46,7 @@ The "German term" column is only a lookup aid for the domain language. The "Note
 | Position size / Position value | Positionsgroesse (Wert) | `entry * maxQuantity` | UI label: "Position Value" |
 | Trade reward | Gewinnbetrag | `abs(takeProfit - entry) * quantity - fees` | `calculateTradeReward`, before taxes |
 | RRR (Risk-Reward Ratio) | CRV (Chance-Risiko-Verhaeltnis) | `tradeReward / tradeRisk`, fees included, green above 3 | `calculateRiskRewardRatio` |
-| High risk | Hohes Risiko | `riskPercentage >= 0.5` shows `RiskWarning` | Threshold defined twice, boundary `>=` vs `<=` inconsistent |
+| High risk | Hohes Risiko | `riskPercentage > 0.5` (`RISK_WARNING_THRESHOLD`) shows `RiskWarning`; exactly 0.5 % is still fine | |
 
 ## Average Cost Calculator (`target-return-calc/`)
 

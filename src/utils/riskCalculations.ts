@@ -6,16 +6,16 @@
  */
 
 import type { RiskCalculationResult } from '../types/riskManager';
+import { RISK_WARNING_THRESHOLD, TRANSACTION_FEE } from '../constants';
 
 /**
  * Risk Manager Configuration Constants
  */
 export const RISK_CONFIG = {
-  transactionFee: 1.0,
-  taxRate: 0.25,
+  transactionFee: TRANSACTION_FEE,
   minRiskPercentage: 0.1,
   maxRiskPercentage: 3.0,
-  riskWarningThreshold: 0.5,
+  riskWarningThreshold: RISK_WARNING_THRESHOLD,
 } as const;
 
 /**
@@ -123,12 +123,13 @@ export function calculatePositionSize(
 
 /**
  * Check if the risk percentage exceeds the warning threshold.
- * 
+ * A risk exactly at the threshold is still allowed.
+ *
  * @param riskPercentage - Risk percentage to check
- * @returns True if risk is high (>= warning threshold)
+ * @returns True if risk is high (> warning threshold)
  */
 export function isHighRisk(riskPercentage: number): boolean {
-  return riskPercentage >= RISK_CONFIG.riskWarningThreshold;
+  return riskPercentage > RISK_CONFIG.riskWarningThreshold;
 }
 
 /**
@@ -218,11 +219,4 @@ export function calculateRiskRewardRatio(
  */
 export function calculateRatioPercent(amount: number, positionSize: number): number {
   return positionSize === 0 ? 0 : (amount / positionSize) * 100;
-}
-
-/**
- * Apply the tax to a profit value: keeps (1 - taxRate) of it.
- */
-export function applyTax(value: number): number {
-  return value * (1 - RISK_CONFIG.taxRate);
 }
