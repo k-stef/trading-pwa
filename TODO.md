@@ -3,7 +3,7 @@
 Ticket list for this repo. Sequential numbers, never reuse one. The number goes into the commit: `type: #N Subject`.
 
 Status: `[ ]` open, `[~]` in progress, `[x]` done.
-Next free number: **13**
+Next free number: **15**
 
 | # | Status | Title | Content |
 |---|---|---|---|
@@ -19,3 +19,5 @@ Next free number: **13**
 | 10 | [ ] | Update docs | Adapt `GLOSSARY.md` and all `CLAUDE.md` files to new names and paths |
 | 11 | [ ] | Harness (`tp-*` skills) | Lifecycle from kps: start, develop, sync-plan, commit, review, ship, finish; `.claude/settings.json` |
 | 12 | [ ] | Clarify: tax on losses | Question: should the 25 % tax also reduce a loss? Today the Return Calculator shows `loss * 0.75` after taxes (e.g. -11 EUR -> -8.25 EUR), which assumes tax-loss offsetting. Decide: keep, or show the loss unchanged after taxes. The Risk Manager applies the same factor to its reward after taxes. Behavior is pinned by a test in `returnCalculations.test.ts` and must be updated with the decision. |
+| 13 | [ ] | Feedback: share counts above 200 | Average Cost Calculator: the share sliders (`CurrentPosition`, `NewPurchase`) stop at 200 (`max={200}`), but real positions are sometimes larger. Need a way to enter more than 200 shares. How is open (e.g. higher max, free number input next to the slider, or both). Do together with or after #5 (shared slider). |
+| 14 | [ ] | Feedback: sliders hard to use for small values | Dragging the shares slider precisely below about 10 is difficult (200 steps on a short track). Open how to improve (e.g. non-linear scale, fine-tune +/- buttons, number input, smaller range with a "more" switch). Needs a decision on the interaction first, ideally decided together with #13 and #5. |
