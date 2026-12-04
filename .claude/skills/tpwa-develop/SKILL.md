@@ -69,7 +69,10 @@ to confirm or name another step.
    `❓ **Qn**` per question and `➡️` before the recommendation, and ends with its own line
    `needs input: answers to Q1–Qn`. Add `mattpocock-skills:domain-modeling` when step 1 noted
    a domain term (the answer goes into `GLOSSARY.md`), and `mattpocock-skills:codebase-design`
-   for a question about a shared component or module boundary. Done when grilling's frontier
+   for a question about a shared component or module boundary. When the open question is how
+   something should look or behave in the UI (a slider, a field, a layout) and words do not
+   settle it, offer a click dummy with the `tpwa-create-click-dummy` skill: the developer
+   decides by looking, its `decisions.md` feeds the plan. Done when grilling's frontier
    is empty: every question answered or explicitly deferred. For an S with no question, done
    at once.
 

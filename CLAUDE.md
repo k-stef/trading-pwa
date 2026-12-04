@@ -21,6 +21,7 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 | Calculation logic, constants, validation | `src/utils/CLAUDE.md` |
 | Fee, tax rate, risk threshold, app color | `src/constants.ts` |
 | Add or rename a tool, routes | `src/components/tools/toolRegistry.ts` |
+| UI drafts (click dummies) | `concepts/CLAUDE.md` |
 | Return Calculator | `src/components/tools/return-calc/CLAUDE.md` |
 | Risk Manager | `src/components/tools/risk-manager/CLAUDE.md` |
 | Average Cost Calculator | `src/components/tools/average-cost-calc/CLAUDE.md` |
@@ -38,6 +39,7 @@ A ticket goes from `TODO.md` to `main` with these skills (`.claude/skills/`). Ea
 | 5 | `/tpwa-finish` | Fast-forwards `main`, asks for harness improvements, removes the worktree, closes the ticket in `TODO.md`, asks before pushing |
 
 Helpers: `tpwa-commit` (one-line commit `type: #N Subject`), `tpwa-sync-plan` (keeps `PLAN.md` and the task list in step), `tpwa-collect-improvements` (drafts harness improvements from the session, run by `tpwa-finish`).
+Design drafts: `/tpwa-create-click-dummy <name>` builds a clickable dummy in `concepts/<name>/` with the app's real theme and components (see `concepts/CLAUDE.md`); `tpwa-develop` offers it for open UI questions.
 Agents with a fixed model (`.claude/agents/`): `tpwa-planner` (opus, drafts the plan), `tpwa-reviewer-conformance` (sonnet), `tpwa-reviewer-architecture` (opus).
 Stops where a human decides: plan approval, review recommendations, your manual check, the push.
 No pull requests: branches are merged locally, `main` is pushed by `tpwa-finish` after you say yes.

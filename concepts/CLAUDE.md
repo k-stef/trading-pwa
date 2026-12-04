@@ -1,0 +1,8 @@
+# concepts
+
+Click dummies: throwaway React pages that draft a screen or control in the app's own look before it is built. One folder per dummy: `index.html`, `main.tsx`, `decisions.md`. Made with the `tpwa-create-click-dummy` skill.
+
+- Not part of the build (Vite only builds the root `index.html`), not tested, not typechecked by the hook. Check with `npx tsc --noEmit -p concepts/tsconfig.json`.
+- A dummy imports from `src/` (theme, components, formulas) and never changes it.
+- Open one with `node scripts/dev-server.mjs start <N>` and the path `concepts/<name>/` under the printed URL.
+- Delete a dummy when its feature has shipped; keep what mattered in the ticket, `GLOSSARY.md` or the tool's `CLAUDE.md`.
