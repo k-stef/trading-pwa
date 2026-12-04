@@ -3,7 +3,7 @@
 Ticket list for this repo. Sequential numbers, never reuse one. The number goes into the commit: `type: #N Subject`.
 
 Status: `[ ]` open, `[~]` in progress, `[x]` done.
-Next free number: **12**
+Next free number: **13**
 
 | # | Status | Title | Content |
 |---|---|---|---|
@@ -18,3 +18,4 @@ Next free number: **12**
 | 9 | [ ] | Pre-commit hook into the repo | `.githooks/pre-commit` + `core.hooksPath`; additionally run tests and typecheck |
 | 10 | [ ] | Update docs | Adapt `GLOSSARY.md` and all `CLAUDE.md` files to new names and paths |
 | 11 | [ ] | Harness (`tp-*` skills) | Lifecycle from kps: start, develop, sync-plan, commit, review, ship, finish; `.claude/settings.json` |
+| 12 | [ ] | Clarify: tax on losses | Question: should the 25 % tax also reduce a loss? Today the Return Calculator shows `loss * 0.75` after taxes (e.g. -11 EUR -> -8.25 EUR), which assumes tax-loss offsetting. Decide: keep, or show the loss unchanged after taxes. The Risk Manager applies the same factor to its reward after taxes. Behavior is pinned by a test in `returnCalculations.test.ts` and must be updated with the decision. |
