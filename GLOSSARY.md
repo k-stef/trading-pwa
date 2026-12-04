@@ -20,7 +20,7 @@ The "German term" column is only a lookup aid for the domain language. The "Note
 |---|---|---|---|
 | Buy price / Sell price | Kaufkurs / Verkaufskurs | Price per share | State: `buy`, `sell` |
 | Quantity | Stueckzahl | Number of shares | `buyQty`, `sellQty`, `shares` |
-| Fee | Gebuehr, Orderkosten | Flat fee per transaction, 1 EUR per order (`TRANSACTION_FEE`) | Selectable in Return Calc (0, 1, 2 EUR), fixed elsewhere |
+| Fee | Gebuehr, Orderkosten | Flat fee per transaction, 1 EUR per order (`TRANSACTION_FEE`) | Fixed 1 EUR per order by design today; Return Calc offers 0/1/2 EUR. Making it configurable: `TODO.md` #15 |
 | Tax | Abgeltungsteuer | 25 % on profit (`TAX_RATE`), factor `0.75` after taxes via `applyTax` | Also applied to losses, see `TODO.md` #12 |
 | Return | Rendite, Gewinn | Sell proceeds minus buy cost minus fees | before and after taxes |
 
@@ -39,7 +39,7 @@ The "German term" column is only a lookup aid for the domain language. The "Note
 | Risk percentage | Risiko pro Trade in % | Slider 0.1 to 3, step 0.05, default 0.25 | |
 | Risk amount (account) | Risikobetrag | `accountSize * riskPercentage / 100` | `utils/calculateRiskAmount` |
 | Trade risk | Risiko des Trades | `abs(entry - stopLoss) * quantity + fees` | `calculateTradeRisk`. Not the same as risk amount (account) above |
-| Entry price | Einstiegskurs | | Long positions only |
+| Entry price | Einstiegskurs | | Long positions only, by design (no short support planned) |
 | Stop-Loss | Stop-Loss | Must be below entry | |
 | Take-Profit | Kursziel | Must be above entry, optional | |
 | Risk per unit | Risiko je Stueck | `abs(entry - stopLoss)` | |
