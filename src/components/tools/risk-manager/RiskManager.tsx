@@ -4,7 +4,6 @@ import {AccountSettings} from './AccountSettings';
 import {RatioInput} from './RatioInput';
 import {PositionSizeDisplay} from './PositionSizeDisplay';
 import {RiskWarning} from './RiskWarning';
-import {RatioOutput} from './RatioOutput';
 import {
     calculateRatioPercent,
     calculateRisk,
@@ -168,16 +167,6 @@ const RiskManager: React.FC = () => {
                         riskRatio={riskRatio}
                         rewardRatioBeforeTaxes={rewardRatioBeforeTaxes}
                         rewardRatioAfterTaxes={rewardRatioAfterTaxes}
-                    />
-                </Grid>
-            )}
-
-            {/* Risk/Reward Ratio Output (nur für Fehler wenn keine Berechnung) */}
-            {validationErrors.length === 0 && !calculationResult && (
-                <Grid>
-                    <RatioOutput
-                        error={validationErrors[0]}
-                        riskRewardRatio={riskRewardRatio}
                     />
                 </Grid>
             )}

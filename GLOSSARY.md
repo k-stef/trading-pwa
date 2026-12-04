@@ -49,9 +49,9 @@ The "German term" column is only a lookup aid for the domain language. The "Note
 | RRR (Risk-Reward Ratio) | CRV (Chance-Risiko-Verhaeltnis) | `tradeReward / tradeRisk`, fees included, green above 3 | `calculateRiskRewardRatio` |
 | High risk | Hohes Risiko | `riskPercentage > 0.5` (`RISK_WARNING_THRESHOLD`) shows `RiskWarning`; exactly 0.5 % is still fine | |
 
-## Average Cost Calculator (`target-return-calc/`)
+## Average Cost Calculator (`average-cost-calc/`)
 
-Folder and component are still called `TargetReturnCalc`, the tile says "Average Cost Calculator", the git history says "buyin calculator". All three mean the same follow-up purchase calculator.
+Calculates the new average buy-in after a follow-up purchase. Old names "target return calc" and "buyin calculator" (old code and commits) mean the same tool.
 
 | Term | German term | Formula / meaning |
 |---|---|---|

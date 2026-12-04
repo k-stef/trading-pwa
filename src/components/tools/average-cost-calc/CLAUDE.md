@@ -2,11 +2,11 @@
 
 New average buy-in after a follow-up purchase. Terms: `GLOSSARY.md` (Average Cost Calculator).
 
-**Naming trap:** folder and main component are called `target-return-calc` / `TargetReturnCalc`, but `ToolPage.tsx` imports it as `AverageCostCalc`. Renaming is planned in `TODO.md`.
+Folder, component and UI name are all "Average Cost Calculator". The old name "target return calc" (and "buyin calculator" in old commits) means the same tool.
 
 ## Files
 
-- `TargetReturnCalc.tsx` - state and validation (`useEffect`); the formula is `calculateAverageCost` in `src/utils/averageCostCalculations.ts`
+- `AverageCostCalc.tsx` - state and validation (`useEffect`); the formula is `calculateAverageCost` in `src/utils/averageCostCalculations.ts`
 - `CurrentPosition.tsx` - shares slider and "Current Buy-in" field
 - `NewPurchase.tsx` - shares slider and price field for the new purchase
 - `AverageCostDisplay.tsx` - result: old and new average, price change, investment

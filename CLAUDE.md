@@ -22,7 +22,7 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 | Add or rename a tool, routes | `src/components/tools/toolRegistry.ts` |
 | Return Calculator | `src/components/tools/return-calc/CLAUDE.md` |
 | Risk Manager | `src/components/tools/risk-manager/CLAUDE.md` |
-| Average Cost Calculator | `src/components/tools/target-return-calc/CLAUDE.md` |
+| Average Cost Calculator | `src/components/tools/average-cost-calc/CLAUDE.md` |
 
 ## Rules
 

@@ -7,7 +7,7 @@ import {calculateAverageCost} from '../../../utils/averageCostCalculations';
 import type {AverageCostResult} from '../../../utils/averageCostCalculations';
 
 
-const TargetReturnCalc: React.FC = () => {
+const AverageCostCalc: React.FC = () => {
     const [currentShares, setCurrentShares] = useState<string>("10");
     const [currentBuyin, setCurrentBuyin] = useState<string>("");
     const [newShares, setNewShares] = useState<number>(10);
@@ -93,4 +93,4 @@ const TargetReturnCalc: React.FC = () => {
     );
 };
 
-export default TargetReturnCalc;
+export default AverageCostCalc;

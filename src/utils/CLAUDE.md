@@ -14,8 +14,6 @@ Pure functions, no React dependency.
 
 - `accountBalance` (here) = `accountSize` (UI). Same concept.
 - `calculateRiskAmount` = risk of the account (balance * risk %). The risk of a concrete trade is `calculateTradeRisk`. Do not mix them up.
-- Fee, tax rate, warning threshold and background color live only in `src/constants.ts` (`TRANSACTION_FEE`, `TAX_RATE`, `RISK_WARNING_THRESHOLD`, `BACKGROUND_COLOR`). Never write `0.75`, `+ 1` or `#181818` in code. Exception: the unused `RiskRewardOutput.tsx` (removed in #8).
-- `RiskManagerConfig` in `src/types/riskManager/` lists different defaults than `RISK_CONFIG` and is stale.
-- Unused: `validateNumericInput`, `hasEmptyValues`, `isEmpty`, `parseCurrency`, `parsePercentage`, `formatNumber`.
+- Fee, tax rate, warning threshold and background color live only in `src/constants.ts` (`TRANSACTION_FEE`, `TAX_RATE`, `RISK_WARNING_THRESHOLD`, `BACKGROUND_COLOR`). Never write `0.75`, `+ 1` or `#181818` in code.- Unused helpers were removed. Add new ones only together with their first use.
 - `formatCurrency` uses `toFixed` with a dot, other places use `de-DE`. Display is inconsistent.
-- Tests (`*.test.ts` next to each file) cover `riskCalculations`, `riskValidation` and `formatters` as characterization tests of the current behavior. Unused helpers are deliberately not tested.
+- Every module has a `*.test.ts` next to it. They started as characterization tests of the existing behavior.

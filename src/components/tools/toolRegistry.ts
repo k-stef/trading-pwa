@@ -1,7 +1,7 @@
 import type {ComponentType} from "react";
 import ReturnCalc from "./return-calc/ReturnCalc";
 import RiskManager from "./risk-manager/RiskManager";
-import AverageCostCalc from "./target-return-calc/TargetReturnCalc";
+import AverageCostCalc from "./average-cost-calc/AverageCostCalc";
 
 /**
  * Single list of all tools. Overview tiles, routes and page titles are derived from it.

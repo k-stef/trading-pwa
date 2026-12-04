@@ -9,8 +9,6 @@ Calculates how many shares can be bought for a given risk. Formulas and terms: `
 - `RatioInput.tsx` - entry, stop-loss, take-profit; also exports `PriceInput`
 - `PositionSizeDisplay.tsx` - main result (quantity, value, risk, reward, RRR)
 - `RiskWarning.tsx` - warning when risk is above 0.5 % (`isHighRisk`, exactly 0.5 % is still fine)
-- `RatioOutput.tsx` - fallback view, its error case practically never occurs
-- `RiskRewardOutput.tsx` - unused, duplicates parts of `PositionSizeDisplay`
 
 ## Rules in code
 

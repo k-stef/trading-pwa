@@ -16,7 +16,7 @@ Order decision: the slider tickets #5, #13 and #14 are postponed until the harne
 | 5 | [ ] | Shared slider | `CommittedSlider` + hook replaces 3 copies (`AccountSettings`, `CurrentPosition`, `NewPurchase`); fix fixed start value 10 in `CurrentPosition` |
 | 6 | [ ] | Shared number field | `NumberField` replaces the Buy/Sell/RatioInput/CurrentPosition/NewPurchase fields; consistent decimal comma handling |
 | 7 | [x] | Tool registry | One module `{slug, name, component}` instead of numeric IDs in `Overview.tsx` and `ToolPage.tsx`; keep old URLs `/tool/1..3` working (redirect to slug URL) |
-| 8 | [ ] | Cleanup and renames | `target-return-calc` -> `average-cost-calc`; remove dead code (`RiskRewardOutput`, unused helpers, stale types, unused props); derived state via `useMemo` |
+| 8 | [~] | Cleanup and renames | Done: `target-return-calc` -> `average-cost-calc`; dead code removed (`RiskRewardOutput`, `RatioOutput`, unused helpers, stale types, unused props). Open: derived state via `useMemo` (needs component tests first) |
 | 9 | [ ] | Pre-commit hook into the repo | `.githooks/pre-commit` + `core.hooksPath`; additionally run tests and typecheck |
 | 10 | [ ] | Update docs | Adapt `GLOSSARY.md` and all `CLAUDE.md` files to new names and paths |
 | 11 | [ ] | Harness (`tp-*` skills) | Lifecycle from kps: start, develop, sync-plan, commit, review, ship, finish; `.claude/settings.json` |
