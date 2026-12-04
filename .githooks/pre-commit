@@ -1,0 +1,16 @@
+#!/bin/bash
+# Pre-commit hook (tracked in the repo, activated by `npm install` via the "prepare" script).
+# Runs typecheck, tests and the build. The build writes docs/ (GitHub Pages), which is staged automatically.
+
+echo "[pre-commit] typecheck..."
+npm run typecheck || { echo "Typecheck failed! Commit aborted."; exit 1; }
+
+echo "[pre-commit] tests..."
+npm test -- --silent || { echo "Tests failed! Commit aborted."; exit 1; }
+
+echo "[pre-commit] build..."
+npm run build || { echo "Build failed! Commit aborted."; exit 1; }
+
+git add docs/
+
+echo "[pre-commit] OK: typecheck, tests and build passed, docs/ added to commit."

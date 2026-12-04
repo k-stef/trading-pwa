@@ -27,7 +27,7 @@ To deploy changes to GitHub Pages:
 ```bash
 npm run build
 ```
-The build writes directly into `docs/` (`build.outDir` in `vite.config.ts`). A local pre-commit hook builds on every commit and stages `docs/` automatically.
+The build writes directly into `docs/` (`build.outDir` in `vite.config.ts`). The pre-commit hook (`.githooks/pre-commit`, activated by `npm install`) runs typecheck and tests, builds on every commit and stages `docs/` automatically.
 
 ### 2. Commit and push
 ```bash

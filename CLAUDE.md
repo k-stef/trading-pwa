@@ -27,7 +27,7 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 ## Rules
 
 - Everything in this repo is written in English: code, UI, docs, commit messages.
-- `docs/` is build output, never edit by hand. The local pre-commit hook builds and stages `docs/` automatically, so every commit contains `docs/assets/*` changes.
+- `docs/` is build output, never edit by hand. The pre-commit hook builds and stages `docs/` automatically, so every commit contains `docs/assets/*` changes.
 - Commits: one line, with the ticket number from `TODO.md`, e.g. `feat: #4 Extract shared slider component`. No trailers, no "Co-authored-by".
 - Check the current branch before committing or cherry-picking.
 - Add new terms to `GLOSSARY.md` first, then use them in code.
@@ -37,6 +37,6 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 
 - All tools are registered in one place: `src/components/tools/toolRegistry.ts` (slug, name, component). Overview tiles, the `/tool/<slug>` route and page titles come from it. Old numeric URLs (`/tool/1..3`) redirect via `legacyId`.
 - `vite build` does not type-check: run `npm run typecheck` as well.
-- The pre-commit hook only exists locally in `.git/hooks/` and is missing in fresh clones.
+- The pre-commit hook lives in `.githooks/pre-commit` and is activated by `npm install` (script `prepare` sets `core.hooksPath`). It runs typecheck, tests and build, so a commit takes about a minute. Never bypass it with `--no-verify`. If it is not active in a clone, run `npm run prepare`.
 - `base: "/trading-pwa/"` in `vite.config.ts` and `basename` in `App.tsx` must match.
 - Slider state has been fragile several times (commits "fix sliders state"): keep local value, committed value and props in sync.
