@@ -1,5 +1,5 @@
 ---
-name: tp-commit
+name: tpwa-commit
 description: Create a git commit from the current changes, with a one-line message `type: #N subject` built from the diff and the ticket in TODO.md. Use when asked to commit, write a commit message, or finalize a plan step.
 ---
 

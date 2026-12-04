@@ -1,16 +1,16 @@
 ---
-name: tp-ship
-description: Get a finished ticket branch ready to merge -- commit everything, bring main in and resolve conflicts, run the check, and prepare the manual check in the browser. Nothing is pushed or merged. Runs from tp-develop once its review is done, or on the developer's own request.
+name: tpwa-ship
+description: Get a finished ticket branch ready to merge -- commit everything, bring main in and resolve conflicts, run the check, and prepare the manual check in the browser. Nothing is pushed or merged. Runs from tpwa-develop once its review is done, or on the developer's own request.
 ---
 
 # Ship
 
-Makes the ticket's branch ready for `/tp-finish`. There is no pull request: the branch is
-merged locally by `tp-finish`, which also asks before anything is pushed. Running this skill,
-from `tp-develop` or as `/tp-ship`, authorises the commit and the merge of `main` into the
+Makes the ticket's branch ready for `/tpwa-finish`. There is no pull request: the branch is
+merged locally by `tpwa-finish`, which also asks before anything is pushed. Running this skill,
+from `tpwa-develop` or as `/tpwa-ship`, authorises the commit and the merge of `main` into the
 branch, so it stops only where a step says so.
 
-`/tp-ship 5` names the ticket. Without an argument, step 1 works it out.
+`/tpwa-ship 5` names the ticket. Without an argument, step 1 works it out.
 
 ## Steps
 
@@ -23,7 +23,7 @@ branch, so it stops only where a step says so.
    `git -C <main checkout> merge --ff-only origin/main`; when that fails, name the
    difference and stop. Done when you hold the ticket number and `main` contains `origin/main`.
 
-2. **Commit everything.** When `git status --porcelain` is not empty, run the `tp-commit` skill,
+2. **Commit everything.** When `git status --porcelain` is not empty, run the `tpwa-commit` skill,
    as one commit or several. Done when `git status --porcelain` prints nothing.
 
 3. **Merge `main` and resolve a conflict yourself.** `git rev-list --count HEAD..main`. `0`:
@@ -40,7 +40,7 @@ branch, so it stops only where a step says so.
    4. Run the check: `npm run typecheck` and `npm test`. Red because of what `main` brought: fix
       it as part of the merge. Red for any other reason: `git merge --abort`, report it and stop.
       Green: commit the merge directly with `git commit -m "chore: #<N> Merge main"`, one line;
-      what was resolved goes into the report. Not with `tp-commit`, whose one-change rules do
+      what was resolved goes into the report. Not with `tpwa-commit`, whose one-change rules do
       not fit a merge. The pre-commit hook runs and rebuilds `docs/`, which replaces the version
       taken from `main`.
 
@@ -63,5 +63,5 @@ branch, so it stops only where a step says so.
 6. **Report.** The branch and worktree path, the commits (`git log --oneline main..HEAD`), the
    merge of `main` and what was resolved, the check result (what ran, what did not), the manual
    check list and URL, and what stays open from `## Open` in `PLAN.md`. Finish with:
-   "Check it, then run `/tp-finish` to merge into `main`." When the run stopped early, the step
+   "Check it, then run `/tpwa-finish` to merge into `main`." When the run stopped early, the step
    it stopped at and why.

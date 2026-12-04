@@ -1,13 +1,13 @@
 ---
-name: tp-review
-description: Run the independent review of a ticket's branch before it ships -- up to four reviewers in parallel (bugs, security, conformance, architecture), picked by the ticket's size and the round, one merged list without duplicates, a recommendation per finding, and the accepted ones turned into plan steps. At most two rounds. Use from tp-develop once the plan is built, or when asked to review the branch before /tp-ship.
+name: tpwa-review
+description: Run the independent review of a ticket's branch before it ships -- up to four reviewers in parallel (bugs, security, conformance, architecture), picked by the ticket's size and the round, one merged list without duplicates, a recommendation per finding, and the accepted ones turned into plan steps. At most two rounds. Use from tpwa-develop once the plan is built, or when asked to review the branch before /tpwa-ship.
 ---
 
 # Review
 
-The review a ticket's branch gets before `tp-ship`, one round at a time. A round runs the
+The review a ticket's branch gets before `tpwa-ship`, one round at a time. A round runs the
 reviewers it needs in parallel, merges their findings into one list, and turns what the
-developer accepts into plan steps, which `tp-develop` then builds. A ticket gets at most two
+developer accepts into plan steps, which `tpwa-develop` then builds. A ticket gets at most two
 rounds: the first over the whole branch, the second over the fixes only.
 
 Input: the ticket number and its size from `PLAN.md`. The branch is committed and the check
@@ -107,8 +107,8 @@ HTML.
    "Take the recommendations as they are?", or name the numbers to change in the free-text
    answer. Done when every finding has the developer's call.
 
-5. **Turn the calls into plan steps** with `tp-sync-plan`:
-   - **fix now:** size it with `tp-develop`'s `references/sizing.md`. S: one step. M or L:
+5. **Turn the calls into plan steps** with `tpwa-sync-plan`:
+   - **fix now:** size it with `tpwa-develop`'s `references/sizing.md`. S: one step. M or L:
      settle its open question first, with the `mattpocock-skills:grilling` skill on this
      finding alone, then the steps it needs. Add them as `R<round>.<n>`.
    - **later:** defer it under `## Open`. A must-fix security finding goes there only when the
@@ -117,7 +117,7 @@ HTML.
 
    Then add the round's line under `## Review`: the round, `git rev-parse --short HEAD` as the
    base of the next round, the reviewers that ran, and the counts. Done when every finding to
-   fix has its step. `tp-develop` builds them and starts the next round.
+   fix has its step. `tpwa-develop` builds them and starts the next round.
 
 6. **After the last round.** Round 2's findings get steps 3 to 5 like round 1's, but no third
    round follows: say so when you ask, so the developer weighs each one as fixed without

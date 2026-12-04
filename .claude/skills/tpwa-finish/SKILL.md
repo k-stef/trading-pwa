@@ -1,21 +1,21 @@
 ---
-name: tp-finish
-description: Finish a ticket from its worktree -- merge the branch into main without a merge commit, remove the worktree and branch, close the ticket in TODO.md with its follow-up tickets, and ask before pushing. Run it after tp-ship and your own check.
+name: tpwa-finish
+description: Finish a ticket from its worktree -- merge the branch into main without a merge commit, remove the worktree and branch, close the ticket in TODO.md with its follow-up tickets, and ask before pushing. Run it after tpwa-ship and your own check.
 disable-model-invocation: true
 ---
 
 # Finish
 
-Brings a shipped ticket branch into `main`, cleans up, and closes the ticket. `/tp-finish`
+Brings a shipped ticket branch into `main`, cleans up, and closes the ticket. `/tpwa-finish`
 authorises the merge into local `main`, the cleanup and the ticket commit. The questions are
 the follow-up tickets and whether to push: a push publishes the app on GitHub Pages.
 
-Run it from the ticket's worktree, after `tp-ship` and after the developer checked the result.
+Run it from the ticket's worktree, after `tpwa-ship` and after the developer checked the result.
 
 ## Steps
 
 1. **Preflight.** `git branch --show-current` is not `main`, and `git status --porcelain` is
-   empty; otherwise say what is wrong and stop. Resolve the ticket number as in `tp-ship` step
+   empty; otherwise say what is wrong and stop. Resolve the ticket number as in `tpwa-ship` step
    1. Read `PLAN.md`: every step ticked, `## Review` has its lines. Anything open: name it and
    ask whether to finish anyway; a no stops the run. Remember the lines under `## Open`: the
    worktree and its `PLAN.md` are gone after step 4. Find the main checkout (first line of
@@ -23,7 +23,7 @@ Run it from the ticket's worktree, after `tp-ship` and after the developer check
    `## Open` items.
 
 2. **Main must be contained.** `git rev-list --count HEAD..main`. Not `0`: `main` moved since
-   `tp-ship`. Run `tp-ship` steps 3 and 4 (merge `main`, check), then continue. Done when `HEAD`
+   `tpwa-ship`. Run `tpwa-ship` steps 3 and 4 (merge `main`, check), then continue. Done when `HEAD`
    contains `main` and the check is green for it.
 
 3. **Merge.** The main checkout must be on `main` and clean:
@@ -34,7 +34,7 @@ Run it from the ticket's worktree, after `tp-ship` and after the developer check
    works. When it does not, stop and report, never work around it. Done when
    `git -C <main checkout> log -1 --oneline` shows the branch's last commit.
 
-4. **Clean up.** Stop the dev server `tp-ship` started in this session (`TaskStop`), if any;
+4. **Clean up.** Stop the dev server `tpwa-ship` started in this session (`TaskStop`), if any;
    one started by the developer is named in the report instead. Then `ExitWorktree` with
    `action: "remove"`: the branch is merged, so nothing is discarded. When `ExitWorktree` does
    nothing (the worktree was created in an earlier session), the session's working directory is
@@ -50,7 +50,7 @@ Run it from the ticket's worktree, after `tp-ship` and after the developer check
      Tickets are only created here, on `main`, so numbers never clash between parallel
      branches.
 
-   Commit with `tp-commit`: `docs: #<N> Close ticket`. The pre-commit hook runs in the main
+   Commit with `tpwa-commit`: `docs: #<N> Close ticket`. The pre-commit hook runs in the main
    checkout and rebuilds `docs/`. Done when the commit exists.
 
 6. **Push?** Ask with `AskUserQuestion`: "Push `main` to origin now? That publishes the app on

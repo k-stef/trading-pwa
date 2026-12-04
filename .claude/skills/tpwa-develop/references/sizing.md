@@ -1,6 +1,6 @@
 # Sizing a change
 
-Sizes one change, a ticket or one review finding, as S, M or L. `tp-develop` reads the size to
+Sizes one change, a ticket or one review finding, as S, M or L. `tpwa-develop` reads the size to
 decide which of its steps run. The size is a call, not a question: state it with a one-line
 reason and go on. The developer can overrule it at any time.
 

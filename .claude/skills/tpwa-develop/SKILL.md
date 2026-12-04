@@ -1,12 +1,12 @@
 ---
-name: tp-develop
-description: Implement a ticket in its worktree -- size it, settle the open questions, plan, build in small commits, run the independent review, then run tp-ship. Use when tp-start has opened a ticket's worktree, or when asked to develop or continue a ticket there.
+name: tpwa-develop
+description: Implement a ticket in its worktree -- size it, settle the open questions, plan, build in small commits, run the independent review, then run tpwa-ship. Use when tpwa-start has opened a ticket's worktree, or when asked to develop or continue a ticket there.
 ---
 
 # Develop
 
-The work after `/tp-start`, which opens the worktree and then runs this skill. Once the
-review is done, step 6 runs `tp-ship`. `/tp-develop <N>` names the ticket; without an
+The work after `/tpwa-start`, which opens the worktree and then runs this skill. Once the
+review is done, step 6 runs `tpwa-ship`. `/tpwa-develop <N>` names the ticket; without an
 argument, take it from the worktree directory name `<N>-<slug>`.
 
 The developer steers: the plan waits for their yes, and so do the review's recommendations.
@@ -23,7 +23,7 @@ The size from step 1 (`references/sizing.md`) decides how much of steps 2 and 3 
 | M    | only what the code and ticket do not answer | a short plan                   |
 | L    | the full grilling                           | the full plan                  |
 
-`PLAN.md` and the task list are kept in step by the `tp-sync-plan` skill: every time this
+`PLAN.md` and the task list are kept in step by the `tpwa-sync-plan` skill: every time this
 skill writes, starts, ticks, adds or defers a step, it goes through that skill.
 
 "The check" means `npm run typecheck` and `npm test` both green. The pre-commit hook adds the
@@ -35,15 +35,15 @@ A ticket spans sessions. Run step 0 first; then, before step 1, work out where i
 first match wins:
 
 - no `PLAN.md` in the worktree root and no commits in `git log main..HEAD`: step 1;
-- a `PLAN.md`: rebuild the task list (`tp-sync-plan`), then
+- a `PLAN.md`: rebuild the task list (`tpwa-sync-plan`), then
   - a step not ticked: step 4, at the first such step;
   - otherwise, no line under `## Review`, or one whose round added steps: step 5;
   - otherwise: step 6;
 - commits or uncommitted changes, but no `PLAN.md`: the plan was approved and then lost,
   most often to a cleared context. Look for it in `~/.claude/plans/`, the newest file whose
-  title names `#<N>`. Found: write it with `tp-sync-plan`, check each step against the code
+  title names `#<N>`. Found: write it with `tpwa-sync-plan`, check each step against the code
   and `git log main..HEAD` (done, partly done, open), show that, commit what is done with
-  `tp-commit`, tick it, and go on at step 4. Not found: ask, and offer step 5 or step 6.
+  `tpwa-commit`, tick it, and go on at step 4. Not found: ask, and offer step 5 or step 6.
 
 Say where you resume ("Resuming at step 4, plan step R1.2 of 7") and wait for the developer
 to confirm or name another step.
@@ -53,10 +53,10 @@ to confirm or name another step.
 0. **Bring in `main`**, in every session, without asking. `git branch --show-current` must not be
    `main`, and the worktree directory must be named `<N>-...`; anything else: say which branch
    and directory it is and stop. With uncommitted changes, skip the merge for this session and say
-   so: `tp-ship` brings `main` in anyway. Otherwise run `tp-ship` step 3. Done when `HEAD`
+   so: `tpwa-ship` brings `main` in anyway. Otherwise run `tpwa-ship` step 3. Done when `HEAD`
    contains `main`, or the merge was skipped.
 
-1. **Size it.** Read the ticket row in `TODO.md`, unless `tp-start` did in this session. Read
+1. **Size it.** Read the ticket row in `TODO.md`, unless `tpwa-start` did in this session. Read
    what it touches: the code, the `CLAUDE.md` files on the way (root and the tool's folder),
    `GLOSSARY.md`. Size it with `references/sizing.md`. Note any domain term the ticket names
    or changes: one not in `GLOSSARY.md`, or used differently there. Done when the developer
@@ -81,10 +81,10 @@ to confirm or name another step.
    users, the docs with the change that makes them true. A step that changes behavior names
    its test. For S, the plan is the one step and its test, in two lines. Ask with
    `AskUserQuestion`: "Approve the plan?", with changes in the free-text answer. Nothing in
-   the worktree changes before the yes. Then write it with `tp-sync-plan`. Done when
+   the worktree changes before the yes. Then write it with `tpwa-sync-plan`. Done when
    `PLAN.md` holds the approved plan and the task list shows its steps.
 
-4. **Build.** Work through the plan in order. Start each step with `tp-sync-plan`.
+4. **Build.** Work through the plan in order. Start each step with `tpwa-sync-plan`.
    - In an M or L ticket, a step that changes behavior is built with the
      `mattpocock-skills:tdd` skill. Calculation logic goes into `src/utils/` with a
      `*.test.ts` next to it; UI behavior gets a Testing Library test. jsdom cannot drag a
@@ -96,32 +96,32 @@ to confirm or name another step.
      formulas, the `CLAUDE.md` of the folder you changed, the root `CLAUDE.md` if commands or
      rules changed. A new term goes into `GLOSSARY.md` before the code uses it.
    - A deviation from the plan is reported to the developer before it is acted on, and added
-     to the plan with `tp-sync-plan` once approved.
-   - Commit each finished plan step with the `tp-commit` skill and tick it with
-     `tp-sync-plan`, without asking.
+     to the plan with `tpwa-sync-plan` once approved.
+   - Commit each finished plan step with the `tpwa-commit` skill and tick it with
+     `tpwa-sync-plan`, without asking.
 
    Done when every step is committed, the check is green, and `git status --porcelain`
    prints nothing. Go straight on to step 5.
 
-5. **Independent review.** Run the `tp-review` skill, without asking. It adds a plan step for
-   each finding the developer wants fixed; build them in step 4's way, then run `tp-review`
-   for the next round. Done when `tp-review` has no round left, every review step is
+5. **Independent review.** Run the `tpwa-review` skill, without asking. It adds a plan step for
+   each finding the developer wants fixed; build them in step 4's way, then run `tpwa-review`
+   for the next round. Done when `tpwa-review` has no round left, every review step is
    committed and the check is green.
 
 6. **Ship.** A short report: `git log --oneline main..HEAD`, the plan's verification and what
    was not run, the review rounds, and what stays open: `## Open` in `PLAN.md`, deferred
-   decisions. Then run the `tp-ship` skill with the ticket number, in the same turn, without
+   decisions. Then run the `tpwa-ship` skill with the ticket number, in the same turn, without
    asking: it brings `main` in, runs the check and prepares the manual check. Done when
-   `tp-ship` has reported.
+   `tpwa-ship` has reported.
 
 ## Rules
 
 - **No plan mode.** Leaving plan mode offers to clear the context and accept edits on its own,
   and a cleared context drops this skill: the plan then runs without its commits, tasks and
   review. Step 3 asks instead. When the context is cleared anyway, `PLAN.md` names this skill,
-  and `/tp-develop <N>` resumes.
-- **Merging is `tp-finish`'s**: nothing reaches `main` and nothing is pushed from here.
+  and `/tpwa-develop <N>` resumes.
+- **Merging is `tpwa-finish`'s**: nothing reaches `main` and nothing is pushed from here.
 - **A bug the developer reports**, at any point, is sized with `references/sizing.md`, added to
   the plan, and fixed and committed in step 4's way.
 - **A new idea that is not part of this ticket** is not built. Park it under `## Open` in
-  `PLAN.md`: `tp-finish` offers to turn it into a ticket.
+  `PLAN.md`: `tpwa-finish` offers to turn it into a ticket.

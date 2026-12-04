@@ -1,16 +1,16 @@
 ---
-name: tp-start
-description: Start a ticket from TODO.md -- read it, open a worktree named after it with its own branch and dependencies, then hand over to tp-develop. Several tickets can run in parallel, one worktree each.
+name: tpwa-start
+description: Start a ticket from TODO.md -- read it, open a worktree named after it with its own branch and dependencies, then hand over to tpwa-develop. Several tickets can run in parallel, one worktree each.
 disable-model-invocation: true
 ---
 
 # Start a ticket
 
-Picks up a ticket from `TODO.md` and opens the worktree the work happens in. `/tp-start 5`
+Picks up a ticket from `TODO.md` and opens the worktree the work happens in. `/tpwa-start 5`
 names the ticket. Invoking it authorises the worktree, its branch and `npm install`.
 
 Tickets live in `TODO.md` (see its header). This skill does not edit `TODO.md`: what is in
-progress is what `git worktree list` shows. `tp-finish` closes the ticket.
+progress is what `git worktree list` shows. `tpwa-finish` closes the ticket.
 
 ## Steps
 
@@ -20,7 +20,7 @@ progress is what `git worktree list` shows. `tp-finish` closes the ticket.
    from the main checkout, where `git rev-parse --git-dir` equals
    `git rev-parse --git-common-dir`. Inside a worktree a session cannot open a second one:
    say which worktree it is in, tell the user to open a new session in the main checkout and
-   run `/tp-start <N>` there, and stop. Done when you hold a ticket number and the session is
+   run `/tpwa-start <N>` there, and stop. Done when you hold a ticket number and the session is
    in the main checkout.
 
 2. **Read the ticket.** Its row in `TODO.md`: title and content. Not found, or `[x]`: say so
@@ -58,6 +58,6 @@ progress is what `git worktree list` shows. `tp-finish` closes the ticket.
 
 7. **Hand over.** A short report: the ticket's title and content in two sentences, the
    worktree path and branch (`git branch --show-current`), whether `main` has unpushed
-   commits, and the other open worktrees (`git worktree list`). Then run the `tp-develop`
+   commits, and the other open worktrees (`git worktree list`). Then run the `tpwa-develop`
    skill with the ticket number, in the same turn: it takes the work from here to the
    finished branch.

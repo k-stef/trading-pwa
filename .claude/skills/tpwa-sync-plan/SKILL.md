@@ -1,6 +1,6 @@
 ---
-name: tp-sync-plan
-description: Keep a ticket's PLAN.md and the session's Claude Code task list in step -- write the plan, tick a committed step, add steps from review findings or a deviation, park deferred ones, and rebuild the tasks in a new session. Use whenever tp-develop or tp-review changes the plan.
+name: tpwa-sync-plan
+description: Keep a ticket's PLAN.md and the session's Claude Code task list in step -- write the plan, tick a committed step, add steps from review findings or a deviation, park deferred ones, and rebuild the tasks in a new session. Use whenever tpwa-develop or tpwa-review changes the plan.
 ---
 
 # Sync the plan
@@ -15,8 +15,8 @@ without its line in `PLAN.md`.
 ```markdown
 # Plan: #<N> <ticket title>
 
-> Built with `/tp-develop <N>`. A session without that skill in its context, after a
-> cleared context or a new start, runs `/tp-develop <N>` first: it resumes from here.
+> Built with `/tpwa-develop <N>`. A session without that skill in its context, after a
+> cleared context or a new start, runs `/tpwa-develop <N>` first: it resumes from here.
 
 Size: M -- <reason>
 

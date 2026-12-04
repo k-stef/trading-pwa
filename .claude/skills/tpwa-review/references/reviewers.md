@@ -1,6 +1,6 @@
 # Reviewer prompts
 
-Prompts for the two reviewers `tp-review` starts as subagents. Both are read-only. Input for
+Prompts for the two reviewers `tpwa-review` starts as subagents. Both are read-only. Input for
 both: the ticket number, the base commit and the diff `git diff <base>..HEAD`. Read the changed
 files in full, not just the hunks.
 
