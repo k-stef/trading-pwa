@@ -5,63 +5,46 @@ import {RatioInput} from './RatioInput';
 import {PositionSizeDisplay} from './PositionSizeDisplay';
 import {RiskWarning} from './RiskWarning';
 import {RatioOutput} from './RatioOutput';
-import {calculateRisk} from '../../../utils/riskCalculations';
+import {
+    applyTax,
+    calculateRatioPercent,
+    calculateRisk,
+    calculateRiskRewardRatio,
+    calculateTradeReward,
+    calculateTradeRisk,
+} from '../../../utils/riskCalculations';
 import {validateRiskManagerInputs} from '../../../utils/riskValidation';
 import type {RiskCalculationResult} from '../../../types/riskManager';
 
 /**
- * Calculate Risk/Reward Ratio
+ * Parsed trade amounts for the display. Missing or unparsable prices yield 0 / null,
+ * exactly like before the logic moved to utils.
  */
-const calculateRRR = (
+const calculateTradeMetrics = (
     result: RiskCalculationResult | null,
     entryPrice: string,
     stopLossPrice: string,
     takeProfitPrice: string
-): number | null => {
-    if (!result) return null;
-
+) => {
     const entry = Number.parseFloat(entryPrice);
     const stopLoss = Number.parseFloat(stopLossPrice);
     const takeProfit = Number.parseFloat(takeProfitPrice);
 
-    if (Number.isNaN(entry) || Number.isNaN(stopLoss) || Number.isNaN(takeProfit)) return null;
+    if (!result) {
+        return {riskAmount: 0, rewardAmount: 0, riskRewardRatio: null};
+    }
 
-    const risk = Math.abs(entry - stopLoss) * result.maxQuantity + result.totalFees;
-    const reward = Math.abs(takeProfit - entry) * result.maxQuantity - result.totalFees;
+    const riskAmount = Number.isNaN(entry) || Number.isNaN(stopLoss)
+        ? 0
+        : calculateTradeRisk(entry, stopLoss, result.maxQuantity, result.totalFees);
+    const rewardAmount = Number.isNaN(entry) || Number.isNaN(takeProfit)
+        ? 0
+        : calculateTradeReward(entry, takeProfit, result.maxQuantity, result.totalFees);
+    const riskRewardRatio = Number.isNaN(entry) || Number.isNaN(stopLoss) || Number.isNaN(takeProfit)
+        ? null
+        : calculateRiskRewardRatio(riskAmount, rewardAmount);
 
-    return risk === 0 ? null : reward / risk;
-};
-
-/**
- * Calculate total risk amount
- */
-const calculateRiskAmount = (
-    result: RiskCalculationResult | null,
-    entryPrice: string,
-    stopLossPrice: string
-): number => {
-    if (!result) return 0;
-    const entry = Number.parseFloat(entryPrice);
-    const stopLoss = Number.parseFloat(stopLossPrice);
-    if (Number.isNaN(entry) || Number.isNaN(stopLoss)) return 0;
-
-    return Math.abs(entry - stopLoss) * result.maxQuantity + result.totalFees;
-};
-
-/**
- * Calculate total reward amount
- */
-const calculateRewardAmount = (
-    result: RiskCalculationResult | null,
-    entryPrice: string,
-    takeProfitPrice: string
-): number => {
-    if (!result) return 0;
-    const entry = Number.parseFloat(entryPrice);
-    const takeProfit = Number.parseFloat(takeProfitPrice);
-    if (Number.isNaN(entry) || Number.isNaN(takeProfit)) return 0;
-
-    return Math.abs(takeProfit - entry) * result.maxQuantity - result.totalFees;
+    return {riskAmount, rewardAmount, riskRewardRatio};
 };
 
 const RiskManager: React.FC = () => {
@@ -123,21 +106,13 @@ const RiskManager: React.FC = () => {
     }, [accountSize, riskPercentage, entryPrice, stopLossPrice, takeProfitPrice]);
 
     // Derived values
-    const riskRewardRatio = calculateRRR(calculationResult, entryPrice, stopLossPrice, takeProfitPrice);
-    const riskAmount = calculateRiskAmount(calculationResult, entryPrice, stopLossPrice);
-    const rewardAmount = calculateRewardAmount(calculationResult, entryPrice, takeProfitPrice);
+    const {riskAmount, rewardAmount, riskRewardRatio} =
+        calculateTradeMetrics(calculationResult, entryPrice, stopLossPrice, takeProfitPrice);
 
-    const riskRatio = calculationResult?.positionSize
-        ? ((riskAmount / calculationResult.positionSize) * 100).toFixed(2)
-        : "0.00";
-
-    const rewardRatioBeforeTaxes = calculationResult?.positionSize
-        ? ((rewardAmount / calculationResult.positionSize) * 100).toFixed(2)
-        : "0.00";
-
-    const rewardRatioAfterTaxes = calculationResult?.positionSize
-        ? ((rewardAmount / calculationResult.positionSize) * 100 * 0.75).toFixed(2)
-        : "0.00";
+    const positionSize = calculationResult?.positionSize ?? 0;
+    const riskRatio = calculateRatioPercent(riskAmount, positionSize).toFixed(2);
+    const rewardRatioBeforeTaxes = calculateRatioPercent(rewardAmount, positionSize).toFixed(2);
+    const rewardRatioAfterTaxes = applyTax(calculateRatioPercent(rewardAmount, positionSize)).toFixed(2);
 
     return (
         <Grid container spacing={3} direction="column">

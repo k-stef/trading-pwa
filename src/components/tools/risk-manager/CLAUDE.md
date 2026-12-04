@@ -4,7 +4,7 @@ Calculates how many shares can be bought for a given risk. Formulas and terms: `
 
 ## Files
 
-- `RiskManager.tsx` - container: state, validation via `useEffect`, derived values (RRR, risk, reward)
+- `RiskManager.tsx` - container: state, validation via `useEffect`, parses inputs and calls the utils for RRR, risk, reward
 - `AccountSettings.tsx` - two sliders (account size, risk %)
 - `RatioInput.tsx` - entry, stop-loss, take-profit; also exports `PriceInput`
 - `PositionSizeDisplay.tsx` - main result (quantity, value, risk, reward, RRR)
@@ -20,7 +20,7 @@ Calculates how many shares can be bought for a given risk. Formulas and terms: `
 
 ## Pitfalls
 
-- `calculateRiskAmount` in `RiskManager.tsx` (trade risk) has the same name as the function in `utils` (account risk).
-- Calculations in the component are untested; `useEffect` + `setState` causes an extra render.
+- All formulas live in `src/utils/riskCalculations.ts` and are tested. `RiskManager.tsx` only parses the strings and guards against NaN (`calculateTradeMetrics`).
+- `useEffect` + `setState` for the result causes an extra render.
 - `RISK_CONFIG.riskWarningThreshold` and `RECOMMENDED_RISK_LIMIT` in `RiskWarning.tsx` are the same threshold, defined twice.
 - `AccountSettings`: the risk label is based on the passed prop, not on the local slider value.

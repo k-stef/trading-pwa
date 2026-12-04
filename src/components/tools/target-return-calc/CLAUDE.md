@@ -6,7 +6,7 @@ New average buy-in after a follow-up purchase. Terms: `GLOSSARY.md` (Average Cos
 
 ## Files
 
-- `TargetReturnCalc.tsx` - state, validation (`useEffect`) and `calculateAverageCost` inline
+- `TargetReturnCalc.tsx` - state and validation (`useEffect`); the formula is `calculateAverageCost` in `src/utils/averageCostCalculations.ts`
 - `CurrentPosition.tsx` - shares slider and "Current Buy-in" field
 - `NewPurchase.tsx` - shares slider and price field for the new purchase
 - `AverageCostDisplay.tsx` - result: old and new average, price change, investment
@@ -18,6 +18,6 @@ New average buy-in after a follow-up purchase. Terms: `GLOSSARY.md` (Average Cos
 
 ## Pitfalls
 
-- The fee `+ 1` is hard-coded in three places (calculation, `NewPurchase`, `AverageCostDisplay`).
+- The fee is `RISK_CONFIG.transactionFee` in the calculation, but `NewPurchase` and `AverageCostDisplay` still show a hard-coded `+ 1` (ticket #4).
 - `CurrentPosition` starts its slider at a fixed 10, regardless of props.
 - `currentShares` is a string, `newShares` is a number.

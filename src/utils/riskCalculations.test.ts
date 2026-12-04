@@ -3,11 +3,60 @@ import {
   calculateMaxQuantity,
   calculatePositionSize,
   calculateRisk,
+  calculateRatioPercent,
   calculateRiskAmount,
   calculateRiskPerUnit,
+  calculateRiskRewardRatio,
   calculateTotalFees,
+  calculateTradeReward,
+  calculateTradeRisk,
+  applyTax,
   isHighRisk,
 } from './riskCalculations';
+
+describe('calculateTradeRisk', () => {
+  it('is loss per share times quantity plus fees', () => {
+    // 5 per share * 4 + 2 fees
+    expect(calculateTradeRisk(100, 95, 4, 2)).toBe(22);
+  });
+
+  it('is just the fees for quantity 0', () => {
+    expect(calculateTradeRisk(100, 95, 0, 2)).toBe(2);
+  });
+});
+
+describe('calculateTradeReward', () => {
+  it('is gain per share times quantity minus fees', () => {
+    // 10 per share * 4 - 2 fees
+    expect(calculateTradeReward(100, 110, 4, 2)).toBe(38);
+  });
+});
+
+describe('calculateRiskRewardRatio', () => {
+  it('is reward divided by risk', () => {
+    expect(calculateRiskRewardRatio(22, 38)).toBeCloseTo(1.727, 3);
+  });
+
+  it('is null when the risk is 0', () => {
+    expect(calculateRiskRewardRatio(0, 38)).toBeNull();
+  });
+});
+
+describe('calculateRatioPercent', () => {
+  it('is the amount as percent of the position size', () => {
+    expect(calculateRatioPercent(22, 400)).toBeCloseTo(5.5);
+  });
+
+  it('is 0 when the position size is 0', () => {
+    expect(calculateRatioPercent(22, 0)).toBe(0);
+  });
+});
+
+describe('applyTax', () => {
+  it('keeps 75 percent (25 percent tax)', () => {
+    expect(applyTax(8)).toBe(6);
+  });
+});
 
 describe('calculateMaxQuantity', () => {
   it('rounds down after subtracting the fees for entry and exit', () => {

@@ -168,3 +168,61 @@ export function calculateRisk(
     isHighRisk: highRisk,
   };
 }
+
+/**
+ * Calculate the risk of a concrete trade in EUR (not the account risk, see calculateRiskAmount).
+ *
+ * Formula: |entryPrice - stopLossPrice| * quantity + totalFees
+ */
+export function calculateTradeRisk(
+  entryPrice: number,
+  stopLossPrice: number,
+  quantity: number,
+  totalFees: number
+): number {
+  return Math.abs(entryPrice - stopLossPrice) * quantity + totalFees;
+}
+
+/**
+ * Calculate the reward of a concrete trade in EUR before taxes.
+ *
+ * Formula: |takeProfitPrice - entryPrice| * quantity - totalFees
+ */
+export function calculateTradeReward(
+  entryPrice: number,
+  takeProfitPrice: number,
+  quantity: number,
+  totalFees: number
+): number {
+  return Math.abs(takeProfitPrice - entryPrice) * quantity - totalFees;
+}
+
+/**
+ * Calculate the Risk Reward Ratio (RRR), fees included.
+ *
+ * Formula: tradeReward / tradeRisk
+ *
+ * @returns The ratio, or null if the trade risk is 0
+ */
+export function calculateRiskRewardRatio(
+  tradeRisk: number,
+  tradeReward: number
+): number | null {
+  return tradeRisk === 0 ? null : tradeReward / tradeRisk;
+}
+
+/**
+ * Express an amount as percent of the position size.
+ *
+ * @returns Percent value, 0 if the position size is 0
+ */
+export function calculateRatioPercent(amount: number, positionSize: number): number {
+  return positionSize === 0 ? 0 : (amount / positionSize) * 100;
+}
+
+/**
+ * Apply the tax to a profit value: keeps (1 - taxRate) of it.
+ */
+export function applyTax(value: number): number {
+  return value * (1 - RISK_CONFIG.taxRate);
+}

@@ -37,15 +37,15 @@ The "German term" column is only a lookup aid for the domain language. The "Note
 | Account size | Kontogroesse, Kontostand | Slider, default 10,000 EUR | Called `accountBalance` in `utils` and `types` |
 | Risk percentage | Risiko pro Trade in % | Slider 0.1 to 3, step 0.05, default 0.25 | |
 | Risk amount (account) | Risikobetrag | `accountSize * riskPercentage / 100` | `utils/calculateRiskAmount` |
-| Risk amount (trade) | Risiko des Trades | `abs(entry - stopLoss) * quantity + fees` | **Same name, different meaning** in `RiskManager.tsx` |
+| Trade risk | Risiko des Trades | `abs(entry - stopLoss) * quantity + fees` | `calculateTradeRisk`. Not the same as risk amount (account) above |
 | Entry price | Einstiegskurs | | Long positions only |
 | Stop-Loss | Stop-Loss | Must be below entry | |
 | Take-Profit | Kursziel | Must be above entry, optional | |
 | Risk per unit | Risiko je Stueck | `abs(entry - stopLoss)` | |
 | Max quantity | Maximale Stueckzahl | `floor((riskAmount - 2*fee) / riskPerUnit)` | |
 | Position size / Position value | Positionsgroesse (Wert) | `entry * maxQuantity` | UI label: "Position Value" |
-| Reward amount | Gewinnbetrag | `abs(takeProfit - entry) * quantity - fees` | |
-| RRR (Risk-Reward Ratio) | CRV (Chance-Risiko-Verhaeltnis) | `rewardAmount / riskAmount(trade)`, fees included, green above 3 | |
+| Trade reward | Gewinnbetrag | `abs(takeProfit - entry) * quantity - fees` | `calculateTradeReward`, before taxes |
+| RRR (Risk-Reward Ratio) | CRV (Chance-Risiko-Verhaeltnis) | `tradeReward / tradeRisk`, fees included, green above 3 | `calculateRiskRewardRatio` |
 | High risk | Hohes Risiko | `riskPercentage >= 0.5` shows `RiskWarning` | Threshold defined twice, boundary `>=` vs `<=` inconsistent |
 
 ## Average Cost Calculator (`target-return-calc/`)

@@ -3,40 +3,16 @@ import {Alert, Grid} from '@mui/material';
 import {CurrentPosition} from './CurrentPosition';
 import {NewPurchase} from './NewPurchase';
 import {AverageCostDisplay} from './AverageCostDisplay';
+import {calculateAverageCost} from '../../../utils/averageCostCalculations';
+import type {AverageCostResult} from '../../../utils/averageCostCalculations';
 
-interface CalculationResult {
-    newAvgBuyin: number;
-    totalInvested: number;
-}
-
-const calculateAverageCost = (
-    currentShares: number,
-    currentBuyin: number,
-    newShares: number,
-    newPrice: number
-): CalculationResult | null => {
-    if (currentShares <= 0 || currentBuyin <= 0 || newShares <= 0 || newPrice <= 0) {
-        return null;
-    }
-
-    const oldTotalValue = currentShares * currentBuyin;
-    const newPurchaseCost = (newShares * newPrice) + 1;
-    const totalInvested = oldTotalValue + newPurchaseCost;
-    const totalShares = currentShares + newShares;
-    const newAvgBuyin = totalInvested / totalShares;
-
-    return {
-        newAvgBuyin,
-        totalInvested,
-    };
-};
 
 const TargetReturnCalc: React.FC = () => {
     const [currentShares, setCurrentShares] = useState<string>("10");
     const [currentBuyin, setCurrentBuyin] = useState<string>("");
     const [newShares, setNewShares] = useState<number>(10);
     const [newPrice, setNewPrice] = useState<string>("");
-    const [calculationResult, setCalculationResult] = useState<CalculationResult | null>(null);
+    const [calculationResult, setCalculationResult] = useState<AverageCostResult | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
