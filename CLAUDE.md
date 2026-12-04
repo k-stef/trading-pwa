@@ -19,6 +19,7 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 | Unclear term or formula | `GLOSSARY.md` |
 | Open tasks, next ticket number | `TODO.md` |
 | Calculation logic, constants, validation | `src/utils/CLAUDE.md` |
+| Fee, tax rate, risk threshold, app color | `src/constants.ts` |
 | Add or rename a tool, routes | `src/components/tools/toolRegistry.ts` |
 | Return Calculator | `src/components/tools/return-calc/CLAUDE.md` |
 | Risk Manager | `src/components/tools/risk-manager/CLAUDE.md` |
@@ -28,7 +29,7 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 
 - Everything in this repo is written in English: code, UI, docs, commit messages.
 - `docs/` is build output, never edit by hand. The pre-commit hook builds and stages `docs/` automatically, so every commit contains `docs/assets/*` changes.
-- Commits: one line, with the ticket number from `TODO.md`, e.g. `feat: #4 Extract shared slider component`. No trailers, no "Co-authored-by".
+- Commits: one line, with the ticket number from `TODO.md`, e.g. `refactor: #4 Centralize fee, tax, risk threshold and background color`. Set the ticket status in `TODO.md` in the same commit. No trailers, no "Co-authored-by".
 - Check the current branch before committing or cherry-picking.
 - Add new terms to `GLOSSARY.md` first, then use them in code.
 - Calculation logic belongs in `src/utils/` (pure functions, with tests), not in components.
