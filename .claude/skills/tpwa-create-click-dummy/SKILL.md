@@ -1,14 +1,16 @@
 ---
 name: tpwa-create-click-dummy
-description: Draft a screen or a control as a clickable dummy that looks exactly like the app -- a throwaway React page in concepts/<name>/ that uses the app's real MUI theme and, where possible, its real components, with a decisions.md beside it that is kept as the decisions fall. Use when asked for a click dummy, mockup, prototype or design draft, or when a ticket has an open UI question (for example how a slider should work) that should be decided by looking at it first.
+description: Draft a screen or a control as a clickable dummy that looks exactly like the app and is delivered as ONE self-contained HTML file that can be sent around -- built from a throwaway React page in concepts/<name>/ that uses the app's real MUI theme and real components, with a decisions.md beside it that is kept as the decisions fall. Use when asked for a click dummy, mockup, prototype or design draft, or when a ticket has an open UI question (for example how a slider should work) that should be decided by looking at it first.
 ---
 
 # Create a click dummy
 
 A click dummy shows how a screen looks and behaves before, or beside, the real thing. It must
 look like the app, and a hand-copied look never does: so the dummy is a small React page that
-runs on the app's own `src/theme.ts` and imports the app's own components where it can. It is
-throwaway: not built into `docs/`, not typechecked by the hook, not tested.
+runs on the app's own `src/theme.ts` and imports the app's own components where it can. The
+result is **one HTML file** (`concepts/out/<name>.html`) that opens from a disk, a mail or a chat
+without a server, so it can be sent to anyone. It is throwaway: not built into `docs/`, not
+typechecked by the hook, not tested, and the HTML file is not committed.
 
 `/tpwa-create-click-dummy <name>` names the folder; a ticket number can follow. The dummy
 lives in `concepts/<name>/` (lower case, hyphens):
@@ -75,12 +77,21 @@ lives in `concepts/<name>/` (lower case, hyphens):
    When a browser tool is available, screenshot it at 390 px and at desktop width. Done when it
    compiles and answers.
 
+   **Export the single file** with `node scripts/build-concept.mjs <name>`. It bundles the page
+   with the real theme and components, inlines script and styles into
+   `concepts/out/<name>.html`, and runs a smoke test (the file is executed in jsdom: it must
+   render and throw no script error). Only the font is loaded from the web; without network the
+   browser falls back to Helvetica. Export again after every change. Done when it prints
+   `smoke test OK`.
+
 5. **Compare with the app.** Open the real tool page next to the dummy (same server, for example
    `.../trading-pwa/tool/risk-manager`) and fix every difference that is not a decision: field
    heights and label behavior, spacing, font sizes, colors. Click through the main
    interactions. Done when the two differ only by decisions.
 
-6. **Hand over.** The URL and the folder, each decision in one line, the open questions. The
+6. **Hand over.** The path of the HTML file (`concepts/out/<name>.html`, to send as it is; offer
+   to open it with `start concepts/out/<name>.html`), the dev URL while the server runs, each
+   decision in one line, the open questions. The
    developer says when the dummy is done; until then it changes on their word, and every change
    that decides something goes into `decisions.md`. A departure of the real app that the dummy
    uncovered goes, on their word, into `## Findings for the app` and from there into a ticket
@@ -88,6 +99,9 @@ lives in `concepts/<name>/` (lower case, hyphens):
 
 ## Rules
 
+- **The HTML file is the deliverable, not the dev server.** `concepts/out/` is ignored by git; the
+  source (`index.html`, `main.tsx`, `decisions.md`) is what is committed. Never hand over only a
+  dev URL: nobody else can open it.
 - **Throwaway.** `concepts/` is not part of the build and not typechecked by the hook. When the
   feature has shipped, delete the folder in the same ticket and move what still matters (the
   decisions, the reasons) into the ticket text, the glossary or the tool's `CLAUDE.md`.
