@@ -8,7 +8,8 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 - `npm run dev` - dev server
 - `npm test` - Jest
 - `npm run build` - builds into `docs/` (not `dist/`)
-- No typecheck or lint script yet (see `TODO.md`)
+- `npm run typecheck` - `tsc --noEmit` (the build does not type-check)
+- No lint script yet
 - Everything runs through npm; `uv` is not needed here
 
 ## Where to look
@@ -34,7 +35,7 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 ## Known pitfalls
 
 - Tool IDs are numbers (`/tool/1..3`) and maintained twice: `Overview.tsx` (list) and `ToolPage.tsx` (switch). Change both together.
-- `vite build` does not type-check.
+- `vite build` does not type-check: run `npm run typecheck` as well.
 - The pre-commit hook only exists locally in `.git/hooks/` and is missing in fresh clones.
 - `base: "/trading-pwa/"` in `vite.config.ts` and `basename` in `App.tsx` must match.
 - Slider state has been fragile several times (commits "fix sliders state"): keep local value, committed value and props in sync.

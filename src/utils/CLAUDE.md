@@ -14,4 +14,4 @@ Pure functions, no React dependency.
 - `RiskManagerConfig` in `src/types/riskManager/` lists different defaults than `RISK_CONFIG` and is stale.
 - Unused: `validateNumericInput`, `hasEmptyValues`, `isEmpty`, `parseCurrency`, `parsePercentage`, `formatNumber`.
 - `formatCurrency` uses `toFixed` with a dot, other places use `de-DE`. Display is inconsistent.
-- This folder has no tests yet.
+- Tests (`*.test.ts` next to each file) cover `riskCalculations`, `riskValidation` and `formatters` as characterization tests of the current behavior. Unused helpers are deliberately not tested.
