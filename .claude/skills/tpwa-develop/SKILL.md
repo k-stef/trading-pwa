@@ -73,13 +73,17 @@ to confirm or name another step.
    is empty: every question answered or explicitly deferred. For an S with no question, done
    at once.
 
-3. **Plan.** For M and L, write the plan in the chat: the context, the decisions from step 2
-   with their reasons, numbered steps with the files they touch, the verification (which
-   commands, what by hand in the browser, and what cannot be verified in this ticket), and
-   what stays open after it. Each step is one commit that passes the pre-commit hook on its
-   own, and names its commit type: tests before refactors, the shared module before its
-   users, the docs with the change that makes them true. A step that changes behavior names
-   its test. For S, the plan is the one step and its test, in two lines. Ask with
+3. **Plan.** For M and L, have the plan drafted by the `tpwa-planner` agent (`.claude/agents/`,
+   model `opus`: a wrong plan costs the most). It has no conversation context, so its prompt
+   carries everything: the ticket row from `TODO.md`, the size and its reason, what step 1
+   found, and every decision from step 2 in full with its reason. It answers with the context,
+   the decisions, numbered steps with commit type and files, the verification and what stays
+   open. Check the draft against the decisions, correct what contradicts them (a
+   `QUESTION:` line under Open goes back to the developer first), and show it in the chat.
+   Each step is one commit that passes the pre-commit hook on its own: tests before
+   refactors, the shared module before its users, the docs with the change that makes them
+   true. A step that changes behavior names its test. For S, write the plan yourself: the one
+   step and its test, in two lines. Ask with
    `AskUserQuestion`: "Approve the plan?", with changes in the free-text answer. Nothing in
    the worktree changes before the yes. Then write it with `tpwa-sync-plan`. Done when
    `PLAN.md` holds the approved plan and the task list shows its steps.

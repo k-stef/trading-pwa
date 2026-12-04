@@ -1,6 +1,12 @@
 #!/bin/bash
 # Pre-commit hook (tracked in the repo, activated by `npm install` via the "prepare" script).
-# Runs typecheck, tests and the build. The build writes docs/ (GitHub Pages), which is staged automatically.
+# Runs typecheck, tests and the build.
+#  - On main: the build writes docs/ (GitHub Pages) and docs/ is staged into the commit.
+#  - On any other branch: the build only proves that it works (into .tmp-build/, ignored) and
+#    docs/ is left alone. That keeps build noise out of feature branches and avoids merge
+#    conflicts in hashed files; main rebuilds docs/ with its next commit (tpwa-finish).
+
+branch="$(git branch --show-current)"
 
 echo "[pre-commit] typecheck..."
 npm run typecheck || { echo "Typecheck failed! Commit aborted."; exit 1; }
@@ -8,9 +14,14 @@ npm run typecheck || { echo "Typecheck failed! Commit aborted."; exit 1; }
 echo "[pre-commit] tests..."
 npm test -- --silent || { echo "Tests failed! Commit aborted."; exit 1; }
 
-echo "[pre-commit] build..."
-npm run build || { echo "Build failed! Commit aborted."; exit 1; }
-
-git add docs/
-
-echo "[pre-commit] OK: typecheck, tests and build passed, docs/ added to commit."
+if [ "$branch" = "main" ]; then
+  echo "[pre-commit] build (main: docs/ is rebuilt and staged)..."
+  npm run build || { echo "Build failed! Commit aborted."; exit 1; }
+  git add docs/
+  echo "[pre-commit] OK: typecheck, tests and build passed, docs/ added to commit."
+else
+  echo "[pre-commit] build check on branch '$branch' (docs/ is not touched)..."
+  npm run build -- --outDir .tmp-build --emptyOutDir || { rm -rf .tmp-build; echo "Build failed! Commit aborted."; exit 1; }
+  rm -rf .tmp-build
+  echo "[pre-commit] OK: typecheck, tests and build passed."
+fi

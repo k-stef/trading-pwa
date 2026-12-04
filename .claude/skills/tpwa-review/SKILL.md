@@ -19,8 +19,8 @@ Input: the ticket number and its size from `PLAN.md`. The branch is committed an
 | ------------ | ------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------- |
 | Bugs         | the built-in `/code-review`, in the session, at the level and cap below   | its own       | correctness bugs                                                             |
 | Security     | the built-in `/security-review`, in a subagent                            | the session's | vulnerabilities in what the diff touches                                     |
-| Conformance  | a subagent with the prompt in `references/reviewers.md`                   | `sonnet`      | ticket requirements, `CLAUDE.md` rules, glossary, test gaps, stale docs      |
-| Architecture | a subagent with the prompt in `references/reviewers.md`                   | the session's | structure, duplication, module boundaries, YAGNI, fail fast                  |
+| Conformance  | the agent `tpwa-reviewer-conformance` (`.claude/agents/`)                 | `sonnet`      | ticket requirements, `CLAUDE.md` rules, glossary, test gaps, stale docs      |
+| Architecture | the agent `tpwa-reviewer-architecture` (`.claude/agents/`)                | `opus`        | structure, duplication, module boundaries, YAGNI, fail fast                  |
 
 - **The bug reviewer runs without a wrapper.** `/code-review` starts its own finder and
   verifier agents; a subagent around it only waits and costs tokens. `--max-findings` caps the
@@ -34,9 +34,10 @@ Input: the ticket number and its size from `PLAN.md`. The branch is committed an
 - **Text-only diffs.** When every file `git diff --name-only <base>..HEAD` lists ends in `.md`
   (docs, skills), there is no code for the bug reviewer: it does not run, and the conformance
   and architecture reviewers cover the text.
-- **Models.** Never `fable`: it drains the subscription. A subagent without a `model` runs on
-  the session's model; the conformance reviewer mostly matches text against rules, and
-  `sonnet` does that well. The session's own model is never switched.
+- **Models.** The model of the conformance and architecture reviewers is fixed in their agent
+  files (`sonnet` matches text against rules well; `opus` judges structure better). The
+  security reviewer runs on the session's model. Never `fable`: it drains the subscription. The
+  session's own model is never switched.
 
 **Sensitive areas**, for picking the security reviewer. This is a static PWA without a backend,
 so the surface is small: `package.json` and `package-lock.json` (new dependencies),
@@ -65,17 +66,17 @@ HTML.
    out as a commit, and the reviewers.
 
 2. **Start the reviewers.**
-   - First the subagents, in one message: a `general-purpose` `Agent` call each,
-     `run_in_background: true`, with the model from the table and no conversation context. Each
-     prompt names:
-     - the worktree path, the branch, and the diff `git diff <base>..HEAD`;
-     - the ticket in two sentences, with its number;
-     - its job: for the security reviewer, run `/security-review`; for conformance and
-       architecture, the prompt from `references/reviewers.md`. For the conformance reviewer
-       also the rules to check: what `PLAN.md` names under `## Context` and `## Decisions`;
-     - that it is read-only: no edits, no git writes, no dev server started;
-     - that it reports at most ten findings, most severe first, only on lines
-       `git diff <base>..HEAD` changes, each verified, as `path:line`, severity (must fix,
+   - First the subagents, in one message, each with `run_in_background: true` and no
+     conversation context:
+     - **Conformance and architecture:** an `Agent` call with `subagent_type`
+       `tpwa-reviewer-conformance` or `tpwa-reviewer-architecture`. Their instructions, report
+       format and model live in the agent files, so the prompt only carries the input: the
+       worktree path and branch, the base commit, the ticket number in two sentences, and for
+       the conformance reviewer the rules to check (what `PLAN.md` names under `## Context` and
+       `## Decisions`).
+     - **Security:** a `general-purpose` `Agent` call whose prompt says to run `/security-review`
+       on `git diff <base>..HEAD`, read-only (no edits, no git writes, no dev server), at most
+       ten findings, most severe first, each verified, as `path:line`, severity (must fix,
        should fix, minor), what goes wrong, and the fix.
    - Then the bug reviewer, in the session: the `code-review` skill with the level and
      `--max-findings` from its table, and the round's base commit as target, without `--fix` or
