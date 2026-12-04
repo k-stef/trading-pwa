@@ -1,10 +1,9 @@
 import { Paper, Typography } from "@mui/material";
-import { Tool } from "./Overview";
 
 export const Tile: React.FC<{
-  tool: Tool;
+  name: string;
   onClick: () => void;
-}> = ({ tool, onClick }) => (
+}> = ({ name, onClick }) => (
   <Paper
     elevation={4}
     sx={{
@@ -22,6 +21,6 @@ export const Tile: React.FC<{
     }}
     onClick={onClick}
   >
-    <Typography variant="h6">{tool.name}</Typography>
+    <Typography variant="h6">{name}</Typography>
   </Paper>
 );

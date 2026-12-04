@@ -7,9 +7,10 @@ The "German term" column is only a lookup aid for the domain language. The "Note
 
 | Term | German term | Meaning | Note |
 |---|---|---|---|
-| Tool | Werkzeug | A standalone calculator page | 3 tools: Return Calculator, Risk Manager, Average Cost Calculator |
+| Tool | Werkzeug | A standalone calculator page, URL `/tool/<slug>` | 3 tools: Return Calculator (`return-calc`), Risk Manager (`risk-manager`), Average Cost Calculator (`average-cost-calc`) |
+| Tool registry | Werkzeugliste | The one list of tools: slug, name, component | `toolRegistry.ts` |
 | Tile | Kachel | Clickable card on the overview that opens a tool | |
-| Overview | Uebersicht | Home page with all tiles | Tool list lives in `Overview.tsx` |
+| Overview | Uebersicht | Home page with all tiles | Tiles come from the tool registry |
 | Slider | Schieberegler | Input for account size, risk %, share counts | Logic copied 3 times |
 | Docs build | Auslieferung | `docs/` = committed Vite build, served via GitHub Pages | Never edit by hand |
 

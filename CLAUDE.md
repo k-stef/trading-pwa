@@ -19,6 +19,7 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 | Unclear term or formula | `GLOSSARY.md` |
 | Open tasks, next ticket number | `TODO.md` |
 | Calculation logic, constants, validation | `src/utils/CLAUDE.md` |
+| Add or rename a tool, routes | `src/components/tools/toolRegistry.ts` |
 | Return Calculator | `src/components/tools/return-calc/CLAUDE.md` |
 | Risk Manager | `src/components/tools/risk-manager/CLAUDE.md` |
 | Average Cost Calculator | `src/components/tools/target-return-calc/CLAUDE.md` |
@@ -34,7 +35,7 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 
 ## Known pitfalls
 
-- Tool IDs are numbers (`/tool/1..3`) and maintained twice: `Overview.tsx` (list) and `ToolPage.tsx` (switch). Change both together.
+- All tools are registered in one place: `src/components/tools/toolRegistry.ts` (slug, name, component). Overview tiles, the `/tool/<slug>` route and page titles come from it. Old numeric URLs (`/tool/1..3`) redirect via `legacyId`.
 - `vite build` does not type-check: run `npm run typecheck` as well.
 - The pre-commit hook only exists locally in `.git/hooks/` and is missing in fresh clones.
 - `base: "/trading-pwa/"` in `vite.config.ts` and `basename` in `App.tsx` must match.

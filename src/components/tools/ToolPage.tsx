@@ -1,35 +1,27 @@
 import React from "react";
-import {Link, useParams} from "react-router-dom";
+import {Link, Navigate, useParams} from "react-router-dom";
 import {Box, Button, Container, Typography} from "@mui/material";
-import ReturnCalc from "./return-calc/ReturnCalc";
-import {tools} from "../Overview";
 import {ArrowBackIosNew} from "@mui/icons-material";
-import RiskManager from "./risk-manager/RiskManager";
-import AverageCostCalc from "./target-return-calc/TargetReturnCalc";
+import {findToolByLegacyId, findToolBySlug} from "./toolRegistry";
 
 const ToolPage: React.FC = () => {
     const {toolId} = useParams<{ toolId: string }>();
 
-    const renderToolContent = () => {
-        switch (toolId) {
-            case "1":
-                return <ReturnCalc/>;
-            case "2":
-                return <RiskManager/>;
-            case "3":
-                return <AverageCostCalc/>;
-            default:
-                return <div>Tool not found</div>;
-        }
-    };
+    // Old links used numeric ids (/tool/1..3): forward them to the slug URL.
+    const legacyTool = findToolByLegacyId(toolId);
+    if (legacyTool) {
+        return <Navigate to={`/tool/${legacyTool.slug}`} replace/>;
+    }
+
+    const tool = findToolBySlug(toolId);
+    const ToolComponent = tool?.component;
 
     return (
         <Container sx={{p: 3}}>
             <Typography variant="h4" gutterBottom>
-                {tools.find((tool) => tool.id.toString() === toolId)?.name ??
-                    "Unknown Tool"}
+                {tool?.name ?? "Unknown Tool"}
             </Typography>
-            <Box my={3}>{renderToolContent()}</Box>
+            <Box my={3}>{ToolComponent ? <ToolComponent/> : <div>Tool not found</div>}</Box>
             <Button
                 variant="contained"
                 component={Link}
