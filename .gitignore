@@ -9,3 +9,8 @@ yarn-error.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Harness (see CLAUDE.md, Workflow)
+/PLAN.md
+.claude/worktrees/
+.claude/settings.local.json

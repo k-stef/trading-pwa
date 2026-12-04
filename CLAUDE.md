@@ -25,6 +25,24 @@ PWA with three trading calculators (Return Calculator, Risk Manager, Average Cos
 | Risk Manager | `src/components/tools/risk-manager/CLAUDE.md` |
 | Average Cost Calculator | `src/components/tools/average-cost-calc/CLAUDE.md` |
 
+## Workflow (tickets)
+
+A ticket goes from `TODO.md` to `main` with these skills (`.claude/skills/`). Each ticket gets its own worktree, so several can run in parallel.
+
+| Step | Skill | What it does |
+|---|---|---|
+| 1 | `/tp-start <N>` | Opens a worktree `<N>-<slug>`, installs dependencies, checks the baseline, then runs `tp-develop` |
+| 2 | `tp-develop` | Sizes (S/M/L), settles open questions, plan with your approval, builds in small commits (TDD), then review and ship |
+| 3 | `tp-review` | Up to 4 independent reviewers, max. 2 rounds; accepted findings become plan steps |
+| 4 | `tp-ship` | Brings `main` in, runs the check, starts the dev server for the manual check |
+| 5 | `/tp-finish` | Fast-forwards `main`, removes the worktree, closes the ticket in `TODO.md`, asks before pushing |
+
+Helpers: `tp-commit` (one-line commit `type: #N Subject`), `tp-sync-plan` (keeps `PLAN.md` and the task list in step).
+Stops where a human decides: plan approval, review recommendations, your manual check, the push.
+No pull requests: branches are merged locally, `main` is pushed by `tp-finish` after you say yes.
+New tickets are only added on `main` (by `tp-finish`), so numbers never clash between parallel worktrees.
+`docs/` is never resolved by hand on a merge conflict: take `main`'s and let the build regenerate it.
+
 ## Rules
 
 - Everything in this repo is written in English: code, UI, docs, commit messages.
